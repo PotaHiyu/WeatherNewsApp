@@ -6,49 +6,22 @@ import { Ionicons } from '@expo/vector-icons';
 
 const Tab = createBottomTabNavigator();
 
-function HomeScreen() {
-  return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>天気予報</Text>
-      <Text style={styles.subtitle}>ホーム画面</Text>
-    </View>
-  );
-}
+import HomeScreenComponent from './HomeScreen';
+import CameraScreenComponent from './CameraScreen';
+import RewardScreenComponent from './RewardScreen';
+import ProfileScreenComponent from './ProfileScreen';
+import DataScreenComponent from './DataScreen';
 
-function DataScreen() {
-  return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>データ/統計</Text>
-      <Text style={styles.subtitle}>統計画面</Text>
-    </View>
-  );
-}
-
-function CameraScreen() {
-  return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>カメラ</Text>
-      <Text style={styles.subtitle}>カメラ画面</Text>
-    </View>
-  );
+function CameraScreen({ navigation }: any) {
+  return <CameraScreenComponent navigation={navigation} />;
 }
 
 function RewardScreen() {
-  return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>ポイント/リワード</Text>
-      <Text style={styles.subtitle}>リワード画面</Text>
-    </View>
-  );
+  return <RewardScreenComponent />;
 }
 
 function ProfileScreen() {
-  return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>プロフィール</Text>
-      <Text style={styles.subtitle}>設定画面</Text>
-    </View>
-  );
+  return <ProfileScreenComponent />;
 }
 
 function CustomTabBarButton({ children, onPress }: any) {
@@ -68,7 +41,7 @@ function CustomTabBarButton({ children, onPress }: any) {
 export default function App() {
   return (
     <NavigationContainer>
-      <StatusBar style='auto' />
+      <StatusBar style="auto" />
       <Tab.Navigator
         screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
@@ -77,7 +50,7 @@ export default function App() {
             if (route.name === 'Home') {
               iconName = focused ? 'home' : 'home-outline';
             } else if (route.name === 'Data') {
-              iconName = focused ? 'stats-chart' : 'stats-chart-outline';
+              iconName = focused ? 'game-controller' : 'game-controller-outline';
             } else if (route.name === 'Camera') {
               iconName = 'camera';
             } else if (route.name === 'Reward') {
@@ -94,15 +67,15 @@ export default function App() {
           headerShown: false,
         })}
       >
-        <Tab.Screen
-          name="Home"
-          component={HomeScreen}
+        <Tab.Screen 
+          name="Home" 
+          component={HomeScreenComponent}
           options={{ tabBarLabel: 'ホーム' }}
         />
         <Tab.Screen
           name="Data"
-          component={DataScreen}
-          options={{ tabBarLabel: 'データ' }}
+          component={DataScreenComponent}
+          options={{ tabBarLabel: '遊ぶ' }}
         />
         <Tab.Screen
           name="Camera"
@@ -115,15 +88,17 @@ export default function App() {
               </View>
             ),
             tabBarButton: (props) => <CustomTabBarButton {...props} />,
+            tabBarStyle: { display: 'none' },
+            headerShown: false,
           }}
         />
-        <Tab.Screen
-          name="Reward"
+        <Tab.Screen 
+          name="Reward" 
           component={RewardScreen}
-          options={{ tabBarLabel: 'リワード'}}
+          options={{ tabBarLabel: 'リワード' }}
         />
-        <Tab.Screen
-          name="Profile"
+        <Tab.Screen 
+          name="Profile" 
           component={ProfileScreen}
           options={{ tabBarLabel: 'プロフィール' }}
         />
@@ -135,8 +110,6 @@ export default function App() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
     backgroundColor: '#f5f5f5',
   },
   title: {
@@ -147,6 +120,46 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 16,
     color: '#666',
+  },
+  dataHeader: {
+    paddingTop: 60,
+    paddingBottom: 40,
+    alignItems: 'center',
+  },
+  dataTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  actionsGrid: {
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    justifyContent: 'center',
+    gap: 20,
+  },
+  actionCard: {
+    width: 160,
+    height: 200,
+    borderRadius: 24,
+    padding: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  actionCardText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginTop: 12,
+  },
+  actionCardDesc: {
+    color: 'rgba(255, 255, 255, 0.9)',
+    fontSize: 12,
+    marginTop: 4,
   },
   tabBar: {
     position: 'absolute',
